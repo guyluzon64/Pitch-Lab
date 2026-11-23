@@ -2,61 +2,85 @@
 
 # PitchLab — Find the player. See the fit.
 
-**Mathematical scouting, tailored to your game.**
+**Free Windows desktop scouting for Football Manager 2027.**
 
-Football Manager gives you thousands of players and plenty of ratings. Finding the right fit still means deciding which qualities matter to *your* team.
-
-PitchLab turns those priorities into a personalized player ranking. Define who qualifies, choose what matters most, and see why each player fits your recruitment brief.
+PitchLab is a personal software engineering and applied mathematics project that helps Football Manager players find recruitment candidates based on their own footballing priorities. Define who qualifies, choose which qualities matter, and understand how each player fits your brief.
 
 **Created by Guy Luzon**
 
-> **WORK IN PROGRESS · CLOSED BETA** — PitchLab is still being tested. No public download or release is available yet.
+> **Desktop release candidate · Private access by request**  
+> PitchLab is being finalized as a permanently free, locally running Windows application. The current desktop candidate has passed local automated checks but has **not yet completed independent-PC acceptance**. There is no approved public download at this time.
 
-## Join the closed beta waitlist
+## Request access to PitchLab Free
 
-PitchLab is preparing a **free, invitation-only closed beta**. The beta is **not publicly available yet**; access will be offered by invitation.
+**[Request a private download link by email](mailto:getpitchlab@gmail.com?subject=PitchLab%20Free%20-%20Download%20Access%20Request&body=Hello%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20the%20free%20Windows%20version%20of%20PitchLab.%0A%0AThank%20you.)**
 
-**[Join the free closed beta waitlist](https://docs.google.com/forms/d/e/1FAIpQLSfLi4yWDYLnSig5TSiR0Mjir2EllGWryFnjp4EgvKJ1OkrKwg/viewform)**
+Or write to **getpitchlab@gmail.com**. Access is provided individually when an approved build is available. Sending a request does not guarantee immediate access.
 
+- **Free to use:** no subscription, payment, activation or PitchLab account.
+- **Local processing:** FM save files are read and evaluated on your computer, not uploaded to a PitchLab server.
+- **Windows desktop experience:** a native application window powered by a bundled Python/Streamlit backend and Microsoft WebView2.
+- **Not open source:** PitchLab's own application source remains private. The freeware terms supplied with the application govern use; third-party software retains its own licenses.
 
+Email requests are used to respond about download access, not to enroll you in a mailing list. The project's website is being updated to match this approach.
 
-## 1. Start with your save
+## How it works
 
-Begin with a read-only compatibility check, then build your scouting brief. Selecting a file does not automatically run a search.
+### 1. Start with your save
 
-![PitchLab home screen with the save uploader and three-step scouting workflow](screenshots/01-home.png)
+Select an FM27 `.fm` file and run the explicit, read-only compatibility check. PitchLab does not modify the original save.
 
-## 2. Define your kind of player
+![Earlier PitchLab save screen showing the three-step local scouting workflow](screenshots/01-home.png)
 
-Use positions, age limits and minimum attribute requirements as **hard filters**. Then distribute **100 importance points** across the attributes that matter to you. Those weights influence the ranking, while the eligibility requirements remain separate. Balance current ability against potential to reflect the player you need now and the development you value.
+### 2. Define your kind of player
 
-![Scouting configuration showing weighted attribute priorities and importance controls](screenshots/02-configuration.png)
+Set eligibility filters such as target positions, maximum age and minimum attribute ratings. Then assign importance points to the attributes you value. **Filters determine who qualifies; points influence the order of qualifying players.**
 
-## 3. Find the fit
+You can also balance Current Ability (CA) and Potential Ability (PA) and select a pricing policy.
 
-Explore a sortable shortlist with prominent match scores and player details. Each score is calculated using a **deterministic mathematical scoring formula developed for PitchLab**, shaped by your selected attributes and preferences. Scores are shown on an absolute **0–100 heuristic scale**. They are **not probabilities of success** or percentiles within the player pool.
+![Earlier PitchLab recruitment-brief view showing attribute priorities](screenshots/02-configuration.png)
 
-Choose **Quality Only** for no price deduction, or use **Price Range** to apply a transparent, gradual deduction. Within your chosen reference range, cheaper players receive a modest advantage; above the maximum, the deduction grows logarithmically. An adjustable in-range sensitivity controls how strongly price matters. Price is a **soft ranking factor, not a maximum-price exclusion filter** (Price Range still requires a known transfer value). Players are ranked by their *unclipped* score so their ordering remains meaningful even when a displayed score reaches zero.
+### 3. Find players who fit
 
-![Scouting shortlist with fictional players ranked by their absolute match scores](screenshots/03-shortlist.png)
+Run a scouting search to see qualifying players ranked against your brief. Match Scores use a **deterministic 0–100 heuristic scale**: they are not probabilities of success, predictive guarantees or percentiles within the save.
 
-## 4. Understand the score
+**Quality Only** applies no price deduction. Price-aware policies use the existing calibrated deductions and require explicit acknowledgement of the experimental EUR assumption. Price is not a hard maximum-cost filter.
 
-Open a player profile to inspect strengths, concerns, selected attributes, football quality and any price deduction. The explanation connects the result to your own priorities, so you can understand the ranking and make your own decision.
+![Earlier PitchLab shortlist showing fictional players](screenshots/03-shortlist.png)
 
-![Explainable player profile showing strengths, concerns and the match-score breakdown](screenshots/04-player-profile.png)
+### 4. Understand the result
 
-## Current scope
+Open a profile to inspect the attributes and score explanations, then move between shortlisted players with **Previous** and **Next**. Use the results to inform your decisions, not replace your judgment.
 
-**Planned initial closed-beta environment:** Windows 11 (64-bit), at least 8 GB RAM (16 GB recommended), and a locally available FM27 `.fm` save. Saves over 100 MB remain outside the measured performance envelope. Football Manager itself does not need to be installed on the same PC to read a supplied save file.
+![Earlier PitchLab example player profile with a score explanation](screenshots/04-player-profile.png)
 
-PitchLab is in active development. Current scouting focuses on **outfield players**; dedicated goalkeeper scouting is planned. FM27 integration remains **experimental**, and compatibility checks do not independently validate every field's meaning. Full-data evaluation can reveal information normally hidden during gameplay.
+*These screenshots show fictional demonstration data from an earlier interface revision. They do not depict the final native Desktop window or every current UX improvement.*
 
-Experimental price-aware evaluation treats unchanged extracted values as EUR; internal save-value units have not been independently verified. No currency conversion is applied.
+## Desktop technology and privacy
 
-All screenshots show the actual application using **fictional demonstration players and clubs**. They contain no private save data and illustrate the local development experience, not a hosted public service.
+- The current candidate targets **Windows 11, 64-bit**. It bundles the Python runtime, so users do not need to install Python separately.
+- The desktop shell uses **WinForms and Microsoft WebView2**; the scouting engine and Streamlit UI run against a server bound locally to `127.0.0.1`.
+- The application does not require a hosted PitchLab account, subscription, cloud save processing or PitchLab telemetry.
+- **Important distinction:** Microsoft WebView2 may independently connect to Microsoft services for runtime, security or diagnostic purposes. The purpose and payload of connections observed during local testing were not independently verified. PitchLab does **not** claim that the entire application has zero external network activity.
+- Private saves, derived player data and local results are not published in this repository.
 
-This repository is a **public product showcase**. Application source code, datasets and private saves are not distributed here.
+## Compatibility and limitations
+
+PitchLab's FM27 save integration remains **experimental**. Structural validation does not independently establish the meaning or accuracy of every decoded field. Processing can reveal information normally hidden in Football Manager.
+
+The current scouting workflow focuses on **outfield players**. Very large saves (over 100 MB), Windows 10, and configurations outside the tested environment have not been certified. The new Desktop candidate has not yet completed the required real-save acceptance test on a second Windows 11 PC.
+
+For price-aware scoring, unchanged extracted transfer values are interpreted as EUR **only after explicit user confirmation**; their stored units have not been independently verified. No currency conversion is performed.
+
+The application is currently unsigned, so Windows may display a security warning. Do not disable security protections to install or run it.
+
+## Project status and repository scope
+
+**Current direction:** complete and maintain PitchLab as a free, low-maintenance Windows desktop application and portfolio project. The previously considered paid Pro direction is not being developed as part of this release.
+
+**Current candidate:** PitchLab Desktop `0.6.0b3`, awaiting independent Windows 11 acceptance and separate release authorization. The existing browser-based beta remains a fallback.
+
+This GitHub repository is a **public project showcase**, not the application source repository or a software-distribution channel. It contains branding and demonstration material only. The executable, private source code, FM saves, credentials and test data are not published here.
 
 ## Unofficial project
 
